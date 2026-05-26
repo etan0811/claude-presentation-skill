@@ -1,0 +1,69 @@
+/* ============================================================
+   Dark-Tech Theme — Glassmorphism Enhancements
+   ============================================================
+   Uses html[data-theme="dark-tech"] selector but also works
+   without the attribute since :root defaults in variables.css
+   already provide dark-tech values.
+
+   This file only adds visual enhancements specific to dark-tech
+   that don't belong in the shared variable/component layer:
+   gradient text, glow animations, progress bar styling.
+   ============================================================ */
+
+
+/* ---- Gradient Hero Title ---- */
+/* Bare selector for default (no data-theme) + explicit dark-tech selector */
+
+html:not([data-theme]) .title-hero h1,
+html[data-theme="dark-tech"] .title-hero h1 {
+  background: linear-gradient(135deg, var(--blue), var(--teal), var(--purple));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+
+/* ---- Keyframe Animations ---- */
+
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(66,165,245,0.3)); }
+  50% { filter: drop-shadow(0 0 24px rgba(66,165,245,0.6)); }
+}
+
+/* Warm gradient shift — used by vanilla/warm-tone hero titles */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* ---- Hero Glow (amber variant for warm content) ---- */
+
+.hero-glow h1 {
+  text-shadow: 0 0 40px rgba(232,116,59,0.3), 0 0 80px rgba(232,116,59,0.1);
+}
+
+
+/* ---- Progress Bar ---- */
+
+html:not([data-theme]) .reveal .progress span,
+html[data-theme="dark-tech"] .reveal .progress span {
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+}
+
+
+/* ---- Controls ---- */
+
+html:not([data-theme]) .reveal .controls .navigate-left,
+html:not([data-theme]) .reveal .controls .navigate-right,
+html:not([data-theme]) .reveal .controls .navigate-up,
+html:not([data-theme]) .reveal .controls .navigate-down,
+html[data-theme="dark-tech"] .reveal .controls .navigate-left,
+html[data-theme="dark-tech"] .reveal .controls .navigate-right,
+html[data-theme="dark-tech"] .reveal .controls .navigate-up,
+html[data-theme="dark-tech"] .reveal .controls .navigate-down {
+  color: var(--blue);
+}

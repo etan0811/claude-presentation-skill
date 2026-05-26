@@ -1,0 +1,100 @@
+/* ============================================================
+   Edit Mode — Visual Styling
+   ============================================================ */
+
+/* Edit mode indicator badge */
+html[data-edit-mode="true"]::after {
+  content: 'EDIT MODE';
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,200,0,0.9);
+  color: #000;
+  padding: 4px 16px;
+  border-radius: 4px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Editable element highlighting */
+html[data-edit-mode="true"] .reveal [contenteditable="true"] {
+  outline: 1px dashed rgba(255,200,0,0.3);
+  outline-offset: 4px;
+  border-radius: 4px;
+  transition: outline-color 0.2s;
+  cursor: text;
+}
+
+html[data-edit-mode="true"] .reveal [contenteditable="true"]:hover {
+  outline-color: rgba(255,200,0,0.5);
+}
+
+html[data-edit-mode="true"] .reveal [contenteditable="true"]:focus {
+  outline: 2px solid rgba(255,200,0,0.7);
+  background: rgba(255,200,0,0.05);
+}
+
+/* Floating toolbar */
+.edit-toolbar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(0,0,0,0.9);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  z-index: 9999;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  backdrop-filter: blur(12px);
+}
+
+.edit-toolbar-label {
+  color: rgba(255,200,0,0.9);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  margin-right: 4px;
+}
+
+.edit-toolbar button {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.edit-toolbar button:hover {
+  background: rgba(255,200,0,0.15);
+  border-color: rgba(255,200,0,0.3);
+}
+
+.edit-toolbar button:active {
+  background: rgba(255,200,0,0.25);
+}
+
+/* Hide toolbar when not in edit mode */
+html:not([data-edit-mode="true"]) .edit-toolbar {
+  display: none;
+}
+
+/* Dirty indicator */
+.edit-toolbar[data-dirty="true"] .edit-toolbar-label::after {
+  content: ' (unsaved)';
+  color: rgba(255,100,100,0.8);
+  font-weight: 400;
+}

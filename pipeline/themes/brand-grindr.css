@@ -1,0 +1,607 @@
+/* ============================================================
+   Brand Theme: Grindr
+   ============================================================
+   Overrides CSS custom properties from variables.css for the
+   Grindr visual identity. Three sub-variants:
+
+     allhands   — playful, colorful, dark background
+     board      — professional, light background
+     board-dark — professional, dark background
+
+   Usage:
+     <html data-theme="brand-grindr" data-variant="allhands">
+     <html data-theme="brand-grindr" data-variant="board">
+     <html data-theme="brand-grindr" data-variant="board-dark">
+
+   Depends on: variables.css (custom property contract),
+               font-stacks.css (Syne + Inter Tight imports)
+   ============================================================ */
+
+
+/* ============================================================
+   1. SHARED BRAND VARIABLES
+   ============================================================ */
+
+html[data-theme="brand-grindr"] {
+  /* Brand palette — all warm tones */
+  --grindr-amber: #FFC800;
+  --grindr-black: #000000;
+  --grindr-near-black: #111111;
+  --grindr-dark: #1A1A1A;
+  --grindr-ember: #E8743B;
+  --grindr-honey: #FFAB40;
+  --grindr-gold: #F5A623;
+  --grindr-warm-coral: #FF8A65;
+  --grindr-rose: #F48FB1;
+
+  /* Typography */
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'Inter Tight', sans-serif;
+
+  /* Card styling: sharp, no glassmorphism */
+  --card-blur: 0px;
+  --border-radius: 8px;
+
+  /* Default backgrounds (dark, allhands-like) */
+  --bg-primary: #000000;
+  --bg-surface: #111111;
+  --bg-card: rgba(255,200,0,0.06);
+  --border-card: rgba(255,200,0,0.2);
+
+  /* Default text */
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255,255,255,0.75);
+  --text-muted: rgba(255,255,255,0.4);
+
+  /* Accent palette — warm tones only */
+  --accent-1: #FFC800;
+  --accent-2: #FFAB40;
+  --accent-3: #FF8A65;
+  --accent-4: #E8743B;
+  --accent-5: #F48FB1;
+
+  /* Semantic aliases — all warm */
+  --blue: #FFC800;
+  --teal: #FFAB40;
+  --green: #FF8A65;
+  --coral: #E8743B;
+  --purple: #F48FB1;
+}
+
+
+/* ============================================================
+   2. SYNE TYPOGRAPHY — all Grindr variants
+   ============================================================ */
+
+html[data-theme="brand-grindr"] .reveal {
+  font-family: var(--font-body);
+}
+
+html[data-theme="brand-grindr"] .reveal h1,
+html[data-theme="brand-grindr"] .reveal h2,
+html[data-theme="brand-grindr"] .reveal h3,
+html[data-theme="brand-grindr"] .reveal h4 {
+  font-family: var(--font-heading);
+  text-transform: none;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme="brand-grindr"] .reveal h1 {
+  font-weight: 800;
+}
+
+html[data-theme="brand-grindr"] .reveal h2 {
+  font-weight: 700;
+  color: var(--grindr-amber);
+}
+
+html[data-theme="brand-grindr"] .reveal h3,
+html[data-theme="brand-grindr"] .reveal h4 {
+  font-weight: 600;
+}
+
+/* --- Section heading underline accent --- */
+html[data-theme="brand-grindr"] .reveal section > h2 {
+  display: inline-block;
+  border-bottom: 3px solid var(--grindr-amber);
+  padding-bottom: 0.15em;
+}
+
+/* --- Card borders: amber accent on left (grid layouts only) --- */
+html[data-theme="brand-grindr"] .icon-grid .glass-card,
+html[data-theme="brand-grindr"] .two-col .glass-card,
+html[data-theme="brand-grindr"] .three-cards .glass-card,
+html[data-theme="brand-grindr"] .quad-grid .glass-card {
+  border-left: 3px solid rgba(255,200,0,0.3);
+}
+
+/* --- Stat values: always amber in Grindr theme --- */
+html[data-theme="brand-grindr"] .stat-block .stat-value {
+  color: var(--grindr-amber);
+}
+
+/* --- Trend indicators: amber=up, ember=down (warm palette has no green) --- */
+html[data-theme="brand-grindr"] .stat-block .stat-trend.up {
+  color: var(--grindr-amber);
+}
+
+html[data-theme="brand-grindr"] .stat-block .stat-trend.down {
+  color: var(--grindr-ember);
+}
+
+/* --- Table header: amber underline --- */
+html[data-theme="brand-grindr"] .data-table-wrap thead th {
+  border-bottom-color: var(--grindr-amber);
+  background: rgba(255,200,0,0.08);
+}
+
+/* --- Flow step numbers: amber gradient --- */
+html[data-theme="brand-grindr"] .flow-step .step-num {
+  background: linear-gradient(135deg, var(--grindr-amber), var(--grindr-ember));
+}
+
+/* --- Highlight cells: amber --- */
+html[data-theme="brand-grindr"] .data-table-wrap .highlight-cell {
+  color: var(--grindr-amber);
+}
+
+/* --- Highlight rows: amber tint --- */
+html[data-theme="brand-grindr"] .data-table-wrap .highlight-row {
+  background: rgba(255,200,0,0.08);
+}
+
+
+/* ============================================================
+   3. SHARED COMPONENT OVERRIDES — all Grindr variants
+   ============================================================ */
+
+/* --- Progress bar: amber --- */
+html[data-theme="brand-grindr"] .reveal .progress span {
+  background: var(--grindr-amber);
+}
+
+/* --- Navigation controls: amber --- */
+html[data-theme="brand-grindr"] .reveal .controls .navigate-left,
+html[data-theme="brand-grindr"] .reveal .controls .navigate-right,
+html[data-theme="brand-grindr"] .reveal .controls .navigate-up,
+html[data-theme="brand-grindr"] .reveal .controls .navigate-down {
+  color: var(--grindr-amber);
+}
+
+/* --- Glass cards: no blur, amber tint --- */
+html[data-theme="brand-grindr"] .glass-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--border-radius);
+}
+
+/* --- Callout: amber accent --- */
+html[data-theme="brand-grindr"] .callout {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(255,200,0,0.08);
+  border: 1px solid rgba(255,200,0,0.25);
+  border-left: 4px solid var(--grindr-amber);
+}
+
+html[data-theme="brand-grindr"] .callout strong {
+  color: var(--grindr-amber);
+}
+
+/* --- Timeline line: amber-to-ember gradient --- */
+html[data-theme="brand-grindr"] .timeline-container::before {
+  background: linear-gradient(180deg, var(--grindr-amber), var(--grindr-ember));
+}
+
+/* --- Timeline dots: warm cycle --- */
+html[data-theme="brand-grindr"] .timeline-item::before {
+  border-color: var(--grindr-amber);
+}
+
+html[data-theme="brand-grindr"] .timeline-item:nth-child(2)::before {
+  border-color: var(--grindr-honey);
+}
+
+html[data-theme="brand-grindr"] .timeline-item:nth-child(3)::before {
+  border-color: var(--grindr-ember);
+}
+
+html[data-theme="brand-grindr"] .timeline-item:nth-child(4)::before {
+  border-color: var(--grindr-warm-coral);
+}
+
+html[data-theme="brand-grindr"] .timeline-item:nth-child(5)::before {
+  border-color: var(--grindr-rose);
+}
+
+/* --- Timeline year label colors: warm cycle --- */
+html[data-theme="brand-grindr"] .timeline-item:nth-child(2) .timeline-year { color: var(--grindr-honey); }
+html[data-theme="brand-grindr"] .timeline-item:nth-child(3) .timeline-year { color: var(--grindr-ember); }
+html[data-theme="brand-grindr"] .timeline-item:nth-child(4) .timeline-year { color: var(--grindr-warm-coral); }
+html[data-theme="brand-grindr"] .timeline-item:nth-child(5) .timeline-year { color: var(--grindr-rose); }
+
+/* --- Timeline step numbers: use heading font --- */
+html[data-theme="brand-grindr"] .timeline-item .step-number {
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
+/* --- Flow diagram: amber arrows --- */
+html[data-theme="brand-grindr"] .flow-diagram .flow-arrow {
+  color: var(--grindr-amber);
+}
+
+html[data-theme="brand-grindr"] .flow-diagram .flow-step {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --- Accent class override: .accent-blue renders amber --- */
+html[data-theme="brand-grindr"] .accent-blue {
+  color: var(--grindr-amber);
+}
+
+
+/* ============================================================
+   4. ALL HANDS VARIANT — playful, colorful, dark
+   ============================================================ */
+
+html[data-theme="brand-grindr"][data-variant="allhands"] {
+  --bg-card: rgba(255,200,0,0.06);
+  --border-card: rgba(255,200,0,0.2);
+  --border-radius: 10px;
+}
+
+/* --- Hero title: solid amber, no animation --- */
+html[data-theme="brand-grindr"][data-variant="allhands"] .title-hero h1,
+html[data-theme="brand-grindr"][data-variant="allhands"] .hero-slide h1 {
+  color: var(--grindr-amber);
+  -webkit-text-fill-color: var(--grindr-amber);
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  animation: none;
+  text-shadow: none;
+}
+
+/* --- Background gradients: black base with amber radials --- */
+html[data-theme="brand-grindr"][data-variant="allhands"] .reveal section[data-background-gradient] {
+  /* Override navy gradients — actual backgrounds set inline per-slide,
+     but this sets the fallback for any CSS-driven backgrounds */
+}
+
+html[data-theme="brand-grindr"][data-variant="allhands"] .slide-background {
+  background: radial-gradient(ellipse at 30% 60%, #1A1A00 0%, #000000 55%, #000000 100%);
+}
+
+/* --- Slide number: amber tint --- */
+html[data-theme="brand-grindr"][data-variant="allhands"] .reveal .slide-number {
+  color: rgba(255,200,0,0.4);
+}
+
+
+/* ============================================================
+   5. BOARD VARIANT — professional, light background
+   ============================================================ */
+
+html[data-theme="brand-grindr"][data-variant="board"] {
+  --bg-primary: #FAFAFA;
+  --bg-surface: #F0F0F0;
+  --bg-card: #FFFFFF;
+  --border-card: rgba(0,0,0,0.08);
+  --text-primary: #111111;
+  --text-secondary: #4A4A4A;
+  --text-muted: #9E9E9E;
+  --card-blur: 0px;
+  --border-radius: 8px;
+}
+
+/* --- Headings: dark on light, amber underline stays --- */
+html[data-theme="brand-grindr"][data-variant="board"] .reveal h2 {
+  color: var(--text-primary);
+  border-bottom-color: #D4A200;
+}
+
+/* --- Cards: white with subtle shadow, no glassmorphism --- */
+html[data-theme="brand-grindr"][data-variant="board"] .glass-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-left: 3px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --- Suppress dark backgrounds on all slides --- */
+html[data-theme="brand-grindr"][data-variant="board"] .slide-background {
+  background: var(--bg-primary) !important;
+}
+
+/* --- Hero title: solid dark, no gradient text --- */
+html[data-theme="brand-grindr"][data-variant="board"] .title-hero h1,
+html[data-theme="brand-grindr"][data-variant="board"] .hero-slide h1 {
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: var(--text-primary);
+  background-clip: unset;
+  animation: none;
+  color: var(--text-primary);
+  text-shadow: none;
+  /* Amber underline accent */
+  display: inline-block;
+  border-bottom: 4px solid var(--grindr-amber);
+  padding-bottom: 0.15em;
+}
+
+/* --- Hero glow: disabled in board --- */
+html[data-theme="brand-grindr"][data-variant="board"] .hero-glow h1 {
+  filter: none;
+  text-shadow: none;
+}
+
+/* --- Callout: light amber tint --- */
+html[data-theme="brand-grindr"][data-variant="board"] .callout {
+  background: rgba(255,200,0,0.06);
+  border: 1px solid rgba(255,200,0,0.2);
+  border-left: 4px solid var(--grindr-amber);
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .callout strong {
+  color: var(--grindr-ember);
+}
+
+/* --- Timeline dots: amber on light background --- */
+html[data-theme="brand-grindr"][data-variant="board"] .timeline-item::before {
+  background: var(--bg-primary);
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .timeline-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --- Timeline line: amber to ember on light --- */
+html[data-theme="brand-grindr"][data-variant="board"] .timeline-container::before {
+  background: linear-gradient(180deg, #D4A200, #BF5A28);
+}
+
+/* --- Flow diagram: white cards with light borders --- */
+html[data-theme="brand-grindr"][data-variant="board"] .flow-diagram .flow-step {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .flow-diagram .flow-arrow {
+  color: var(--grindr-amber);
+}
+
+/* --- List bullet markers: dark gray, not bright --- */
+html[data-theme="brand-grindr"][data-variant="board"] .comparison-col ul li::before {
+  opacity: 0.7;
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .comparison-col.left ul li::before {
+  color: #4A4A4A;
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .comparison-col.right ul li::before {
+  color: #9E9E9E;
+}
+
+/* --- Comparison note: light amber background --- */
+html[data-theme="brand-grindr"][data-variant="board"] .transformed-chip {
+  background: rgba(255,200,0,0.06);
+  border-color: rgba(255,200,0,0.15);
+}
+
+/* --- Slide number: dark muted --- */
+html[data-theme="brand-grindr"][data-variant="board"] .reveal .slide-number {
+  color: var(--text-muted);
+}
+
+/* --- Progress bar: amber on light --- */
+html[data-theme="brand-grindr"][data-variant="board"] .reveal .progress span {
+  background: var(--grindr-amber);
+}
+
+/* --- Controls: amber on light --- */
+html[data-theme="brand-grindr"][data-variant="board"] .reveal .controls .navigate-left,
+html[data-theme="brand-grindr"][data-variant="board"] .reveal .controls .navigate-right,
+html[data-theme="brand-grindr"][data-variant="board"] .reveal .controls .navigate-up,
+html[data-theme="brand-grindr"][data-variant="board"] .reveal .controls .navigate-down {
+  color: var(--grindr-amber);
+}
+
+/* --- Data table: visible alternating rows on white --- */
+html[data-theme="brand-grindr"][data-variant="board"] .data-table-wrap table {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .data-table-wrap tbody tr:nth-child(even) {
+  background: rgba(0,0,0,0.03);
+}
+
+/* --- Stat blocks: white on light bg --- */
+html[data-theme="brand-grindr"][data-variant="board"] .stat-block {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --- Section subtitle: muted on light --- */
+html[data-theme="brand-grindr"][data-variant="board"] .section-subtitle {
+  color: var(--text-muted);
+}
+
+/* --- Accent overrides for light readability (darkened warm tones) --- */
+html[data-theme="brand-grindr"][data-variant="board"] .accent-blue {
+  color: #D4A200;
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .accent-teal {
+  color: #E69500;
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .accent-green {
+  color: #D4603B;
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .accent-coral {
+  color: #BF5A28;
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .accent-purple {
+  color: #C2185B;
+}
+
+/* --- Prediction columns: white card background --- */
+html[data-theme="brand-grindr"][data-variant="board"] .prediction-col {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border-radius: var(--border-radius);
+  padding: var(--card-padding);
+}
+
+/* --- Comparison columns: white card background --- */
+html[data-theme="brand-grindr"][data-variant="board"] .comparison-col.glass-card {
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* --- Comparison heading borders: warm tones for light --- */
+html[data-theme="brand-grindr"][data-variant="board"] .comparison-col h3.survived {
+  color: #D4A200;
+  border-color: #D4A200;
+}
+
+html[data-theme="brand-grindr"][data-variant="board"] .comparison-col h3.didnt {
+  color: #BF5A28;
+  border-color: #BF5A28;
+}
+
+/* --- Hero closing list: light card styling --- */
+html[data-theme="brand-grindr"][data-variant="board"] .hero-closing .closing-statements li,
+html[data-theme="brand-grindr"][data-variant="board"] .hero-slide .hero-facts li {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-left: 3px solid var(--grindr-amber);
+}
+
+
+/* ============================================================
+   6. BOARD-DARK VARIANT — professional, dark background
+   ============================================================ */
+
+html[data-theme="brand-grindr"][data-variant="board-dark"] {
+  --bg-primary: #111111;
+  --bg-surface: #1A1A1A;
+  --bg-card: rgba(255,255,255,0.04);
+  --border-card: rgba(255,200,0,0.15);
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255,255,255,0.7);
+  --text-muted: rgba(255,255,255,0.35);
+}
+
+/* --- Cards: subtle amber tint, restrained --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .glass-card {
+  border-width: 1px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* --- Suppress dark-tech navy gradients --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .slide-background {
+  background: var(--bg-primary) !important;
+}
+
+/* --- Hero title: solid white or very subtle gradient --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .title-hero h1,
+html[data-theme="brand-grindr"][data-variant="board-dark"] .hero-slide h1 {
+  background: linear-gradient(135deg, #FFFFFF, #FFC800);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: none;
+  text-shadow: none;
+}
+
+/* --- Hero glow: disabled --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .hero-glow h1 {
+  filter: none;
+}
+
+/* --- Callout: restrained amber --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .callout {
+  background: rgba(255,200,0,0.05);
+  border: 1px solid rgba(255,200,0,0.15);
+  border-left: 4px solid var(--grindr-amber);
+}
+
+/* --- Timeline: two-color gradient (amber + ember only) --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .timeline-container::before {
+  background: linear-gradient(180deg, var(--grindr-amber), var(--grindr-ember));
+}
+
+/* --- Timeline items: subtle card styling --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .timeline-item {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --- Flow steps: restrained --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .flow-diagram .flow-step {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+/* --- Slide number --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .reveal .slide-number {
+  color: rgba(255,255,255,0.3);
+}
+
+/* --- Comparison: amber/ember only --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .comparison-col h3.survived {
+  color: var(--grindr-amber);
+  border-color: var(--grindr-amber);
+}
+
+html[data-theme="brand-grindr"][data-variant="board-dark"] .comparison-col h3.didnt {
+  color: var(--grindr-ember);
+  border-color: var(--grindr-ember);
+}
+
+/* --- Chips: amber tint --- */
+html[data-theme="brand-grindr"][data-variant="board-dark"] .transformed-chip {
+  background: rgba(255,200,0,0.04);
+  border-color: rgba(255,200,0,0.12);
+}
+
+html[data-theme="brand-grindr"][data-variant="board-dark"] .transformed-chip strong {
+  color: var(--grindr-amber);
+}
+
+
+/* ============================================================
+   7. ANIMATION KEYFRAMES
+   ============================================================ */
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

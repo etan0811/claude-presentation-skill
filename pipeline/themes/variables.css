@@ -1,0 +1,56 @@
+/* ============================================================
+   CSS Custom Property Contract
+   ============================================================
+   :root defaults = dark-tech theme values.
+   Every theme file overrides these via html[data-theme="..."].
+
+   Variable naming resolves divergence between the two original
+   decks (vanilla-crisis used --glass-bg/--glass-border/--base-bg;
+   data-stack used --bg-card/--border-card/--bg-deep).
+   ============================================================ */
+
+:root {
+  /* --- Backgrounds --- */
+  --bg-primary: #0a0e27;
+  --bg-surface: #121638;
+  --bg-card: rgba(255,255,255,0.06);
+
+  /* --- Borders --- */
+  --border-card: rgba(255,255,255,0.12);
+  --border-radius: 12px;
+
+  /* --- Text --- */
+  --text-primary: #e8eaf6;
+  --text-secondary: rgba(232,234,246,0.7);
+  --text-muted: rgba(232,234,246,0.45);
+
+  /* --- Accent palette (5 colors) --- */
+  --accent-1: #42a5f5;   /* blue */
+  --accent-2: #26c6da;   /* teal */
+  --accent-3: #66bb6a;   /* green */
+  --accent-4: #E8743B;   /* ember orange — harmonized with Grindr brand */
+  --accent-5: #ab47bc;   /* purple */
+
+  /* --- Semantic aliases --- */
+  --blue: var(--accent-1);
+  --teal: var(--accent-2);
+  --green: var(--accent-3);
+  --coral: var(--accent-4);
+  --purple: var(--accent-5);
+
+  /* --- Typography --- */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* --- Standardized font sizes --- */
+  --fs-card-body: 0.82em;
+  --fs-card-heading: 1.05em;
+  --fs-section-subtitle: 0.85em;
+  --fs-body: 0.82em;
+  --fs-small: 0.75em;
+
+  /* --- Spacing --- */
+  --card-padding: 1.5rem;
+  --grid-gap: 1.5rem;
+  --card-blur: 16px;
+}

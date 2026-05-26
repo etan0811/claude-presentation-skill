@@ -1,0 +1,14 @@
+/* ============================================================
+   Font Stacks — Presentation Pipeline
+   ============================================================
+   Four font families supporting two theme pairs:
+   - Dark-tech:    Space Grotesk (headings) + Inter (body)
+   - Grindr brand: Syne (headings) + Inter Tight (body)
+
+   Each theme selects its pair via --font-heading / --font-body.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap');

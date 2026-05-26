@@ -1,0 +1,271 @@
+/* ============================================================
+   Layouts — Grid Systems & Overflow Protection
+   ============================================================
+   Canonical layout classes for all slide archetypes.
+   Designed for 1200x700 reveal.js viewport.
+   ============================================================ */
+
+
+/* ---- Reveal.js Base Typography ---- */
+
+.reveal {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+
+/* ---- Heading Spacing ---- */
+
+.reveal h2 {
+  font-size: 1.8em;
+  margin-bottom: 0.6em;
+}
+
+.section-subtitle {
+  font-size: var(--fs-section-subtitle);
+  color: var(--text-muted);
+  margin-top: -0.4em;
+  margin-bottom: 1em;
+  font-weight: 400;
+}
+
+
+/* ---- Section Centering ---- */
+
+.reveal section {
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Ensure all direct children of sections center on the same axis */
+.reveal section > h2,
+.reveal section > p,
+.reveal section > .stat-context {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Cards in grid layouts: let content drive height, keep rows aligned.
+   NO max-height and NO line-clamp here — silent truncation is a FAIL state.
+   The section-level overflow:hidden still guards against catastrophic blowout,
+   and the post-build overflow checker flags any card whose scrollHeight exceeds
+   its rendered height. */
+.icon-grid .glass-card,
+.two-col .glass-card,
+.three-cards .glass-card,
+.quad-grid .glass-card {
+  min-height: 220px;
+}
+
+/* Grid containers stretch all cards in a row to match the tallest sibling,
+   so long copy grows the whole row rather than overflowing one card. */
+.icon-grid,
+.three-cards,
+.quad-grid {
+  align-items: stretch;
+}
+
+/* Fluid body typography: long copy compresses slightly instead of overflowing.
+   Base reveal.js font is 22px, so these values map to roughly 17–20px. */
+.icon-grid .glass-card p,
+.two-col .glass-card p,
+.three-cards .glass-card p,
+.quad-grid .glass-card p {
+  font-size: clamp(0.78rem, 1.35vw, 0.92rem);
+  line-height: 1.5;
+}
+
+
+/* ============================================================
+   Layout Archetypes
+   ============================================================ */
+
+/* ---- Title Hero ---- */
+.title-hero {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ---- Icon Grid (2x2 default) ---- */
+.icon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.icon-grid.four-up {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+/* ---- Two Column ---- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ---- Vertical Icon List ---- */
+.vertical-icon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ---- Three Cards ---- */
+.three-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--grid-gap);
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ---- Callout (single full-width) ---- */
+.callout {
+  max-width: 950px;
+  margin: 0 auto 1.2em auto;
+}
+
+/* ---- Flow Diagram ---- */
+.flow-diagram {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Flow steps: allow shrink */
+.flow-diagram .flow-step {
+  flex: 1;
+  min-width: auto;
+}
+
+/* ---- Timeline Container ---- */
+.timeline-container {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto;
+  padding-left: 60px;
+  text-align: left;
+}
+
+/* ---- Quad Grid (2x2) ---- */
+.quad-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--grid-gap);
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ---- Predictions Row ---- */
+.predictions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  text-align: center;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* ---- Data Table ---- */
+.data-table-wrap {
+  max-width: 1100px;
+  max-height: 480px;
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/* ---- Stat Hero ---- */
+.stat-hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stat-hero.single {
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ---- Image Layouts ---- */
+.image-full {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 1100px;
+  max-height: 550px;
+  margin: 0 auto;
+}
+
+.image-text-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--grid-gap);
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.image-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+
+/* ============================================================
+   Reveal.js Chrome Overrides
+   ============================================================ */
+
+.reveal .slide-number {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-muted);
+  background: transparent;
+  right: 24px;
+  bottom: 16px;
+}
+
+.reveal .progress span {
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+}
+
+.reveal .controls .navigate-left,
+.reveal .controls .navigate-right,
+.reveal .controls .navigate-up,
+.reveal .controls .navigate-down {
+  color: var(--blue);
+}
